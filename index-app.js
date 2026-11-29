@@ -371,10 +371,10 @@ function pickMime(){
 function begin(){
   if(st.recording||!range.ready)return;
   if(!window.MediaRecorder||!cv.captureStream){
-    say('متصفحك لا يدعم إنشاء الفيديو. جرّب Chrome أو Safari أو Edge حديثاً.',true);return;
+    say('متصفحك لا يدعم إنشاء الفيديو. جرّب متصفحاً حديثاً مثل Chrome أو Safari أو Edge.',true);return;
   }
   var mime=pickMime();
-  if(mime===null){say('متصفحك لا يدعم إنشاء الفيديو. جرّب Chrome أو Safari أو Edge حديثاً.',true);return}
+  if(mime===null){say('متصفحك لا يدعم إنشاء الفيديو. جرّب متصفحاً حديثاً مثل Chrome أو Safari أو Edge.',true);return}
   var a=ctxAudio();
   gen={rec:null,recDone:false,dest:null,stream:null,chunks:[],bytes:0,timer:0,
     startCtx:0,planned:LEAD+range.total+TAIL,lastPct:-1,lastRem:-1,sources:[],
@@ -499,14 +499,14 @@ function scheduleAll(){
   });
 }
 function failAyah(idx){
-  fail('تعذر تحميل صوت الآية '+ar(idx)+' من سورة '+NAMES[range.s-1]+' بعد إعادتين. أُوقف الإنشاء ولم يُحفظ الفيديو؛ تحقق من الاتصال أو اختر نطاقاً أقصر.');
+  fail('تعذر تحميل صوت الآية '+ar(idx)+' من سورة '+NAMES[range.s-1]+' بعد محاولتين إضافيتين. أُوقف الإنشاء ولم يُحفظ الفيديو؛ تحقق من الاتصال أو اختر نطاقاً أقصر.');
 }
 function checkMemory(){
   var mem=performance.memory;
   if(mem&&mem.jsHeapSizeLimit&&mem.usedJSHeapSize>mem.jsHeapSizeLimit*0.92){oom();return}
   if(gen.bytes>900*1024*1024&&!gen.sizeWarned){
     gen.sizeWarned=true;
-    say('تنبيه: تجاوز حجم التسجيل التراكمي ٩٠٠ ميغابايت. قد ينفد ذاكرة المتصفح قريباً؛ يمكنك الإلغاء والعودة بنطاق أقصر.',true);
+    say('تنبيه: تجاوز حجم التسجيل التراكمي ٩٠٠ ميغابايت. قد تنفد ذاكرة المتصفح قريباً؛ يمكنك الإلغاء والعودة بنطاق أقصر.',true);
   }
 }
 function oom(){

@@ -36,10 +36,10 @@
 <style>
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;background:linear-gradient(var(--bg) 80%,transparent);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;min-height:42px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:600;cursor:pointer}
+.tabs button{flex:0 0 auto;min-height:44px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:600;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}
-.head h1{margin:0;font:700 30px/1.5 "Amiri",serif;color:var(--green)}
+.head h1{margin:0;font:700 clamp(24px,6vw,30px)/1.5 "Amiri",serif;color:var(--green)}
 .head p{margin:0;color:var(--mute);font-size:14px;flex-basis:100%}
 .tools{display:flex;gap:6px}
 .bar{height:8px;border-radius:99px;background:#DCE3DD;overflow:hidden;margin-bottom:16px}
@@ -59,7 +59,8 @@
 .count{flex:0 0 auto;min-width:64px;height:64px;border-radius:50%;border:0;background:var(--green);color:#fff;font:600 20px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(20,86,75,.25)}
 .count small{display:block;font-size:11px;font-weight:400;opacity:.85;margin-top:2px}
 .done .count{background:#3E8E73}
-.copy{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;color:var(--green);cursor:pointer}
+.copy{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:44px;padding:8px 12px;display:inline-flex;align-items:center;font-size:13px;color:var(--green);cursor:pointer}
+@media(max-width:520px){.card{padding:14px 14px 12px}.txt{font-size:calc(21px*var(--fs,1))}.txt.q{font-size:calc(22px*var(--fs,1))}.foot{flex-wrap:wrap}}
 .complete{display:none;text-align:center;padding:22px;border-radius:16px;background:var(--green);color:#fff;font:700 22px/1.7 "Amiri",serif;margin-top:16px}
 .complete.show{display:block}
 .note{font-size:13.5px;color:var(--mute);margin-top:18px;line-height:1.9}

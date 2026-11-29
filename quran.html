@@ -41,7 +41,7 @@
 .search form input{flex:1}
 .hint{margin:0;font-size:14px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:14px;color:var(--green);cursor:pointer}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:8px 14px;font-size:14px;color:var(--green);cursor:pointer}
 .results{display:grid;gap:8px;max-height:340px;overflow:auto}
 .results:empty{display:none}
 .res{display:block;width:100%;text-align:right;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink)}
@@ -49,16 +49,16 @@
 .res b{color:var(--green);font-weight:600;font-size:14px;display:block}
 .res span{font:400 19px/1.9 "Amiri Quran",serif}
 .index{margin-top:4px}
-.index summary{cursor:pointer;font-weight:600;color:var(--green)}
+.index summary{cursor:pointer;font-weight:600;color:var(--green);padding:10px 0}
 .index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:10px}
-.index-grid button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;text-align:right;cursor:pointer;color:var(--ink);font-size:14px}
+.index-grid button{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:44px;padding:8px;display:flex;align-items:center;text-align:right;cursor:pointer;color:var(--ink);font-size:14px}
 .index-grid button:hover{border-color:var(--green)}
 .index-grid small{color:var(--mute);margin-inline-start:4px}
 .qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:start;margin-top:20px}
 .pick{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:end}
 .pick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .reader{margin-top:16px;padding:22px 18px;border-radius:14px;background:#FFFDF6;border:1px solid #E7DCC0;font:400 clamp(22px,2.6vw,28px)/2.25 "Amiri Quran",serif;text-align:justify;color:#1E2B27;min-height:180px}
-.reader h2{margin:0 0 4px;text-align:center;font:700 30px/1.6 "Amiri Quran",serif;color:var(--green)}
+.reader h2{margin:0 0 4px;text-align:center;font:700 clamp(24px,6vw,30px)/1.6 "Amiri Quran",serif;color:var(--green)}
 .reader .meta{text-align:center;font:400 14px/1.6 "IBM Plex Sans Arabic",sans-serif;color:var(--mute);margin-bottom:10px}
 .reader .basmala{text-align:center;color:var(--brass);margin-bottom:6px}
 .ayah{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .15s}
@@ -72,9 +72,9 @@
 .studio{position:sticky;top:12px;display:grid;gap:14px}
 .studio h2{margin:0;font-size:19px}
 .target{padding:8px 12px;border-radius:10px;background:#EEF3EE;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.target button{border:0;background:none;color:var(--green);text-decoration:underline;cursor:pointer;font-size:13px;white-space:nowrap}
+.target button{border:0;background:none;color:var(--green);text-decoration:underline;cursor:pointer;font-size:13px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:4px 2px}
 .themes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.themes button{height:42px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.themes button{height:44px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
 .themes button[aria-pressed=true]{outline:3px solid var(--brass);outline-offset:1px}
 .t0{background:radial-gradient(circle at 50% 45%,#287968,#0A2925 80%)}
 .t1{background:radial-gradient(circle at 50% 25%,#415b8a,#111b3c 78%)}
@@ -82,7 +82,8 @@
 .t3{background:linear-gradient(145deg,#6b9eae,#244e6a 55%,#132c43)}
 .t4{background:linear-gradient(145deg,#fff7df,#d9c79e 65%,#a99162)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.check{display:flex;align-items:center;gap:8px;font-weight:500;margin:0}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;margin:0;accent-color:var(--green);flex:0 0 auto}
 .preview{background:#DDE3DD;border-radius:12px;padding:10px;display:grid;justify-items:center;gap:8px}
 .preview canvas{max-width:100%;max-height:520px;width:auto;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);background:#0A2925}
 .pager{display:flex;align-items:center;gap:10px;font-size:14px}
@@ -93,7 +94,7 @@
 #status{margin:0;font-size:14px;min-height:1.4em}
 input[type=file]{width:100%;font-size:14px}
 @media(max-width:900px){.qgrid{grid-template-columns:1fr}.studio{position:static}}
-@media(max-width:520px){.pick{grid-template-columns:1fr 1fr}.pick>div:first-child{grid-column:1/-1}.search form{flex-direction:column}}
+@media(max-width:520px){.pick{grid-template-columns:1fr 1fr}.pick>div:first-child{grid-column:1/-1}.search form{flex-direction:column}.reader{padding:18px 12px;font-size:21px}.toolbar{bottom:6px;padding:8px}.dlrow{grid-template-columns:1fr}.themes{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://quran-gamma-orpin.vercel.app/quran.html#webpage","url":"https://quran-gamma-orpin.vercel.app/quran.html","name":"القرآن الكريم: قراءة وبحث وتحميل صور الآيات | مقطع آية","description":"اقرأ القرآن الكريم بالرسم العثماني، وابحث باسم السورة أو رقم الآية أو كلماتها. حمّل صورة لآية أو سورة كاملة بخلفيات وأبعاد تختارها مجاناً، وشاركها بسهولة.","inLanguage":"ar","isPartOf":{"@id":"https://quran-gamma-orpin.vercel.app/#website"},"publisher":{"@id":"https://quran-gamma-orpin.vercel.app/#organization"}}</script>
 <script src="/quran-app.js" defer></script>
