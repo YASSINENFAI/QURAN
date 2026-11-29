@@ -1,6 +1,9 @@
 /* أنماط مشتركة لصفحات الموقع الفرعية (القرآن الكريم، الأذكار) */
 :root{--bg:#ECEFEA;--panel:#F8F9F6;--ink:#14302B;--mute:#5B6D68;--line:#C9D2CB;--green:#14564B;--green2:#0E3F37;--brass:#A97C2F;--err:#9B2C2C}
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
+canvas,video,img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 85% -10%,rgba(20,86,75,.10),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(169,124,47,.10),transparent 60%),var(--bg);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 header{max-width:1100px;margin:0 auto;padding:18px 20px 10px}
 .sitebar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 16px;border-bottom:1px solid var(--line)}
@@ -11,7 +14,7 @@ header{max-width:1100px;margin:0 auto;padding:18px 20px 10px}
 .telegram-link svg{width:22px;height:22px}
 header p{margin:14px 0 0;color:var(--mute);max-width:680px;line-height:1.9}
 .pagenav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.pagenav a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);text-decoration:none;font-weight:600;font-size:15px;transition:background .15s,color .15s}
+.pagenav a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);text-decoration:none;font-weight:600;font-size:15px;transition:background .15s,color .15s}
 .pagenav a:hover{background:#EFF4EF}
 .pagenav a[aria-current=page]{background:var(--green);border-color:var(--green);color:#fff}
 main{max-width:1100px;margin:0 auto;padding:20px}
@@ -24,7 +27,7 @@ button{font:inherit}
 .go:hover{background:var(--green2)}
 .go[hidden],.mini[hidden]{display:none}
 .go:disabled{opacity:.5;cursor:not-allowed}
-.mini{min-height:40px;padding:7px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green);font-weight:600;cursor:pointer}
+.mini{min-height:44px;padding:7px 14px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green);font-weight:600;cursor:pointer}
 .mini:hover{background:#EFF4EF}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .seg button{flex:1;border:0;background:none;padding:9px 6px;min-height:44px;color:var(--mute);cursor:pointer}
@@ -33,6 +36,7 @@ button{font:inherit}
 .muted{color:var(--mute)}
 .err{color:var(--err)}
 footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);font-size:14px}
+@media(max-width:768px){header{padding:14px 16px 8px}main{padding:16px}footer{padding:10px 16px 36px}.seo-content{padding:4px 16px 22px}}
 @media(max-width:520px){header{padding:10px 12px 8px}.brand-mark{width:43px;height:43px}.brand-name{font-size:24px}.telegram-label{display:none}.telegram-link{padding:9px 11px}main{padding:12px}.panel{padding:16px}.pagenav a{padding:7px 12px;font-size:14px}}
 
 .page-title{margin:16px 0 2px;font-size:clamp(24px,4vw,32px);line-height:1.5;color:var(--green)}
