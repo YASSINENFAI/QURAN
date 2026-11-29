@@ -14,8 +14,8 @@ const ar = (n) => String(n).replace(/\d/g, (d) => AR[d]);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
 
-// نفس أسماء السور المستخدمة في صفحات الموقع
-const html = await readFile(join(ROOT, 'index.html'), 'utf8');
+// نفس أسماء السور المستخدمة في صفحات الموقع (معرّفة في index-app.js)
+const html = await readFile(join(ROOT, 'index-app.js'), 'utf8');
 const NAMES = /var NAMES='([^']+)'/.exec(html)[1].split('،');
 if (NAMES.length !== 114) throw new Error('NAMES');
 
@@ -57,9 +57,10 @@ const CSS = `.crumbs{font-size:14px;color:var(--mute);margin:4px 0 0}.crumbs a{c
 .mushaf{padding:24px 20px;border-radius:16px;background:#FFFDF6;border:1px solid #E7DCC0;font:400 clamp(23px,2.8vw,30px)/2.3 "Amiri Quran",serif;text-align:justify;color:#1E2B27}
 .mushaf .bs{display:block;text-align:center;color:var(--brass);margin-bottom:8px}
 .mushaf .n{color:var(--brass);white-space:nowrap}
-.pn{display:flex;justify-content:space-between;gap:10px;margin:18px 0}.pn a{flex:1;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:18px 0;flex-wrap:wrap}.pn a{flex:1 1 140px;text-align:center}
 .about{color:var(--mute);line-height:1.9;max-width:860px}.about h2{color:var(--green);font-size:22px;margin:22px 0 6px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:0;list-style:none}
+@media(max-width:520px){.mushaf{padding:18px 12px;font-size:22px;line-height:2.2}.acts .go,.acts .mini{flex:1 1 100%}.about h2{font-size:20px}}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:8px;padding:0;list-style:none}
 .list a{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
 .list a:hover{border-color:var(--green)}.list small{color:var(--mute)}`;
 
@@ -96,6 +97,7 @@ function shell({ title, description, canonical, ld, body, current }) {
 <header>
 <nav class="sitebar" aria-label="التنقل الرئيسي">
 <a class="brand" href="/" aria-label="مقطع آية - الصفحة الرئيسية">${LOGO}<span class="brand-name">مقطع آية</span></a>
+<a class="telegram-link" href="https://t.me/ayacutquran" target="_blank" rel="noopener noreferrer" aria-label="قناة مقطع آية على تيليغرام"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5 1.1 12c-1.1-.3-1.1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.5 1.3Z"/></svg><span class="telegram-label">قناتنا على تيليغرام</span></a>
 </nav>
 <nav class="pagenav" aria-label="صفحات الموقع">
 <a href="/">🎬 صانع الفيديو</a>
@@ -125,7 +127,7 @@ for (const s of surahs) {
   const pages = [s.ayahs[0].page, s.ayahs[s.ayahs.length - 1].page];
   const baseTitle = `سورة ${s.name} مكتوبة كاملة بالرسم العثماني | مقطع آية`;
   const title = baseTitle.length < 50 ? `${baseTitle} | للقراءة` : baseTitle;
-  const baseDescription = `اقرأ سورة ${s.name} كاملة بالرسم العثماني والتشكيل. عدد آياتها ${ayahWord(s.count)}، وهي سورة ${s.type}. استمع للتلاوة، أو حمّل صور الآيات وأنشئ فيديو قرآن مجاناً من المتصفح.`;
+  const baseDescription = `اقرأ سورة ${s.name} كاملة بالرسم العثماني والتشكيل. عدد آياتها ${ayahWord(s.count)}، وهي سورة ${s.type}. حمّل صور الآيات أو أنشئ فيديو قرآن بصوت قارئك المفضل مجاناً من المتصفح.`;
   const description = baseDescription.length < 150 ? `${baseDescription} الآن` : baseDescription;
   const first = s.ayahs.slice(0, 1)[0].t.split(' ').slice(0, 8).join(' ');
   const text = s.ayahs.map((a) => `${esc(a.t)} <span class="n">﴿${ar(a.n)}﴾</span>`).join(' ');
@@ -148,7 +150,7 @@ ${next ? `<a class="mini" href="${pathOf(next)}">سورة ${esc(next.name)} ←<
 </nav>
 <section class="about">
 <h2>عن سورة ${esc(s.name)}</h2>
-<p>سورة ${esc(s.name)} هي السورة رقم ${ar(s.number)} في ترتيب المصحف الشريف، وهي سورة ${s.type} عدد آياتها ${ayahWord(s.count)}، تبدأ بقوله تعالى: «${esc(first)}…». ${s.number === 9 ? 'وهي السورة الوحيدة التي لا تبدأ بالبسملة. ' : ''}تجد هنا نص سورة ${esc(s.name)} مكتوباً كاملاً بالرسم العثماني مع أرقام الآيات.</p>
+<p>سورة ${esc(s.name)} هي السورة رقم ${ar(s.number)} في ترتيب المصحف الشريف، وهي سورة ${s.type}، عدد آياتها ${ayahWord(s.count)}، تبدأ بقوله تعالى: «${esc(first)}…». ${s.number === 9 ? 'وهي السورة الوحيدة التي لا تبدأ بالبسملة. ' : ''}تجد هنا نص سورة ${esc(s.name)} مكتوباً كاملاً بالرسم العثماني مع أرقام الآيات.</p>
 <h2>تحميل سورة ${esc(s.name)} صور أو فيديو</h2>
 <p>يمكنك من صفحة <a href="/quran.html#${s.number}">القرآن الكريم</a> تحميل سورة ${esc(s.name)} كاملة أو أي آية منها كصورة بخلفية ومقاس تختاره، أو إنشاء <a href="/?s=${s.number}&amp;f=1&amp;t=${s.count}">فيديو قرآني لسورة ${esc(s.name)}</a> بصوت القارئ ياسر الدوسري أو ماهر المعيقلي أو عبد الرحمن السديس أو مشاري العفاسي، مجاناً ومن المتصفح مباشرة.</p>
 </section>
